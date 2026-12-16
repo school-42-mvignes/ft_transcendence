@@ -6,11 +6,13 @@
 - Une seule tâche en cours par personne.
 
 ## Les branches
-- Personne ne pousse directement sur `main`.
-- Une branche par tâche, nommée `type/description-courte` :
+- `main` : version stable. Seul l'admin du dépôt y fusionne `dev`, par Pull Request.
+- `dev` : branche de travail commune (branche par défaut). On n'y pousse jamais directement.
+- Pour chaque tâche, crée une branche depuis `dev`, nommée `type/description-courte` :
   - `feat/login-form`
   - `fix/ws-reconnect`
   - `docs/readme-modules`
+- Quand la tâche est finie, ouvre une Pull Request vers `dev`. Un autre membre doit l'approuver avant la fusion.
 
 ## Les commits
 Format : `type: description en anglais`

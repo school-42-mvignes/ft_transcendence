@@ -17,37 +17,41 @@ STALEMATE_19_PLIES = [
 	"c7d7", "e8f7", "d7b7", "d8d3", "b7b8", "d3h7", "b8c8", "f7g6", "c8e6",
 ]
 
-# Vraie partie légale de 27 coups menant exactement à Kb1 contre Kc6 (matériel insuffisant)
-KING_VS_KING_54_PLIES = [
+# Vraie partie légale de 32 coups menant exactement à Kd1 contre kf4 (matériel insuffisant)
+KING_VS_KING_64_PLIES = [
 	"e2e4", "d7d5",
-	"e4d5", "d8d5",
-	"d1e2", "d5a2",
-	"e2h5", "a2a1",
-	"h5h7", "a1b1",
-	"h7h8", "b1c1",
-	"h8g8", "c1c2",
-	"g8f8", "e8d7",
-	"f8f7", "c2b2",
-	"d2d3", "b2f2",
-	"e1d1", "f2g2",
-	"f7g7", "g2h2",
-	"g7f6", "h2h1",
-	"d1d2", "h1g1",
-	"f6b6", "g1f1",
-	"b6b7", "f1d3",
-	"d2c1", "d3f3",
-	"b7a7", "f3g4",
-	"a7a8", "g4f3",
-	"a8b8", "f3g4",
-	"b8c8", "d7d6",
-	"c8d8", "d6c6",
-	"d8e7", "g4f3",
-	"e7d7", "c6c5",
-	"d7c7", "c5b5",
-	"c1b1", "f3c6",
-	"c7c6", "b5c6",
+	"e4d5", "e7e5",
+	"d5e6", "c8e6",
+	"d2d4", "c7c5",
+	"d4c5", "d8d1",
+	"e1d1", "e6c4",
+	"f1c4", "f8c5",
+	"c1e3", "c5e3",
+	"f2e3", "g8f6",
+	"c4f7", "e8f7",
+	"b1c3", "b8c6",
+	"g1f3", "h8d8",
+	"d1e2", "d8d2",
+	"e2d2", "a8d8",
+	"d2e2", "f6d5",
+	"c3d5", "d8d5",
+	"a1d1", "d5d1",
+	"e2d1", "c6b4",
+	"h1f1", "b4a2",
+	"f3e5", "f7e6",
+	"f1f7", "e6e5",
+	"f7g7", "e5e4",
+	"g7h7", "e4e3",
+	"h7b7", "a2b4",
+	"b7a7", "b4c2",
+	"b2b4", "c2b4",
+	"g2g4", "e3f4",
+	"h2h4", "f4g4",
+	"a7a5", "g4h4",
+	"a5b5", "h4g4",
+	"b5b4", "g4f5",
+	"b4f4", "f5f4",
 ]
-
 
 # Vérifie le mat du berger (victoire des Blancs), /winner, le nettoyage des états et le blocage post-fin
 def test_scholars_mate_white_wins(client, make_game, play_moves):
@@ -108,7 +112,7 @@ def test_stalemate_returns_draw(client, make_game, play_moves):
 # Vérifie qu'une vraie partie finissant en roi contre roi (matériel insuffisant) renvoie "draw"
 def test_insufficient_material_king_vs_king_returns_draw(client, make_game, play_moves):
 	p1, p2, game = make_game()
-	after = play_moves(game["id"], p1, p2, KING_VS_KING_54_PLIES)
+	after = play_moves(game["id"], p1, p2, KING_VS_KING_64_PLIES)
 
 	board = chess.Board(after["fen"])
 	assert len(board.piece_map()) == 2
@@ -127,7 +131,7 @@ def test_insufficient_material_king_vs_king_returns_draw(client, make_game, play
 	[
 		pytest.param(SCHOLARS_MATE_7_PLIES, id="checkmate"),
 		pytest.param(STALEMATE_19_PLIES, id="stalemate"),
-		pytest.param(KING_VS_KING_54_PLIES, id="king_vs_king"),
+		pytest.param(KING_VS_KING_64_PLIES, id="king_vs_king"),
 	],
 )
 def test_players_can_start_new_game_after_endgame(make_game, play_moves, endgame_moves):
@@ -152,4 +156,3 @@ def test_threefold_repetition_does_not_auto_draw(make_game, play_moves):
 		["g1f3", "g8f6", "f3g1", "f6g8", "g1f3", "g8f6", "f3g1", "f6g8"],
 	)
 	assert after["status"] == "ongoing"
-	

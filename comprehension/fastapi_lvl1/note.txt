@@ -1,0 +1,9 @@
+
+checkmate:
+	p1:e2e4
+	p2:e7e5
+	p1:d1f3
+	p2:h7h5
+	p1:f1c4
+	p2:b7b5
+	p1:f3f7

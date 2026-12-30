@@ -1,0 +1,17 @@
+# Environnements virtuels et variables locales
+.venv/
+venv/
+.env
+
+# Fichiers compilés et caches Python / pytest
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Fichiers éditeurs et OS
+.vscode/
+.idea/
+.DS_Store

@@ -2,7 +2,6 @@ from typing import Literal
 from pydantic import BaseModel, Field
 import chess
 import time
-from pydantic import BaseModel, Field
 
 class PlayerCreate(BaseModel):
 	username: str

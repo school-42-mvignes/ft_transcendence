@@ -20,9 +20,8 @@ run: install
 test: install
 	$(PYTHON) -m pytest -v
 
-freeze:
-	$(PIP) freeze > requirements.txt
-
 clean:
 	rm -rf $(VENV) .pytest_cache
 	find . -type d -name "__pycache__" -exec rm -rf {} +
+
+.PHONY: all, install, run, test, clean

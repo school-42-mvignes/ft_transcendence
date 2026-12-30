@@ -109,14 +109,6 @@ def _get_game_for_player(game_id: int, player_id: int, allowed_statuses: tuple[s
 @router.post("/{game_id}/move", response_model=Game)
 def play_move(game_id: int, data: MoveCreate) -> Game:
 	#verif trouver game et player
-	# if game_id not in games:
-	# 	raise HTTPException(status_code=404, detail="play_move: Game introuvable")
-	# if games[game_id].status != "ongoing":
-	# 	raise HTTPException(status_code=409, detail="play_move: Game pas jouable")
-	#nouveau code
-	#verif ID avec ID in game
-	# if data.player_id != games[game_id].white_player_id and data.player_id != games[game_id].black_player_id:
-	# 	raise HTTPException(status_code=403, detail="play_move: ID player n'est pas retrouver avec l'ID d'un joueur de la game")
 	_get_game_for_player(game_id, data.player_id)
 
 	board = chess.Board(games[game_id].fen)
@@ -160,16 +152,7 @@ def play_move(game_id: int, data: MoveCreate) -> Game:
 @router.post("/{game_id}/resign", response_model=Game)
 def play_resign(game_id: int, data: ResignCreate) -> Game:
 	#verif trouver game et player
-	# if game_id not in games:
-	# 	raise HTTPException(status_code=404, detail="play_resign: Game introuvable")
-	# if games[game_id].status not in ("ongoing", "paused"):
-	# 	raise HTTPException(status_code=409, detail="play_resign: Game pas jouable")
-	#verif ID avec ID in game
-	# if data.player_id != games[game_id].white_player_id and data.player_id != games[game_id].black_player_id:
-	# 	raise HTTPException(status_code=403, detail="play_resign: ID player n'est pas retrouver avec l'ID d'un joueur de la game")
-	#nouveau coide
 	_get_game_for_player(game_id, data.player_id, ("ongoing", "paused"))
-
 
 	#abandon
 	if data.player_id == games[game_id].white_player_id:
@@ -185,13 +168,6 @@ def play_resign(game_id: int, data: ResignCreate) -> Game:
 @router.post("/{game_id}/pause")
 def pause_game(game_id: int, data: PauseCreate) -> Game:
 	#verif trouver game et player
-	# if game_id not in games:
-	# 	raise HTTPException(status_code=404, detail="pause_game: Game introuvable")
-	# if games[game_id].status != "ongoing":
-	# 	raise HTTPException(status_code=409, detail="pause_game: Game pas jouable")
-	# if data.player_id != games[game_id].white_player_id and data.player_id != games[game_id].black_player_id:
-	# 	raise HTTPException(status_code=403, detail="pause_game: Joueur absent de la partie")
-	#nouveau code
 	_get_game_for_player(game_id, data.player_id)
 
 	#verif pause
@@ -219,13 +195,6 @@ def pause_game(game_id: int, data: PauseCreate) -> Game:
 @router.post("/{game_id}/resume")
 def resume_game(game_id: int, data: ResumeCreate) -> Game:
 	#verif trouver game et player
-	# if game_id not in games:
-	# 	raise HTTPException(status_code=404, detail="resume_game: Game introuvable")
-	# if games[game_id].status != "paused":
-	# 	raise HTTPException(status_code=409, detail="resume_game: Game pas en pause")
-	# if data.player_id != games[game_id].white_player_id and data.player_id != games[game_id].black_player_id:
-	# 	raise HTTPException(status_code=403, detail="resume_game: Joueur absent de la partie")
-	#nouveau ccode
 	_get_game_for_player(game_id, data.player_id, ("paused",))
 
 	#verif reprise
